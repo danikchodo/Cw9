@@ -17,6 +17,13 @@ void row_subtraction(Matrix *mat, int first_row, int second_row){
 	}
 }
 
+void row_multiplication(Matrix *mat, int row, double multiplier){
+	int i;
+
+	for (i=0;i<mat->c;i++){
+		mat->data[row][i] *= multiplier;
+	}
+}
 /**
  * Zwraca 0 - elimnacja zakonczona sukcesem
  * Zwraca 1 - macierz osobliwa - dzielenie przez 0

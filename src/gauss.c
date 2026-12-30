@@ -9,14 +9,6 @@ void row_addition(Matrix *mat, int first_row, int second_row){
 	}
 }
 
-void row_subtraction(Matrix *mat, int first_row, int second_row){
-	int i;
-
-	for (i=0;i<mat->c;i++) {
-		mat->data[second_row][i] -= mat->data[first_row][i];
-	}
-}
-
 void row_multiplication(Matrix *mat, int row, double multiplier){
 	int i;
 
@@ -29,6 +21,19 @@ void row_multiplication(Matrix *mat, int row, double multiplier){
  * Zwraca 1 - macierz osobliwa - dzielenie przez 0
  */
 int eliminate(Matrix *mat, Matrix *b){
+
+		if (mat->r != b->r) return 1;
+
+		int i,j;
+		int d;
+
+		for (i=0;i<mat->r;i++){
+			d = mat->data[i][i];
+			for (j=0;j<mat->r;j++){
+				
+
+			}
+		}
 
 		return 0;
 }

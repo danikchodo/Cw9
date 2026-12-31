@@ -26,13 +26,20 @@ int eliminate(Matrix *mat, Matrix *b){
 		double factor;
 
 		for (i = 0; i < mat->r; i++) {
-			if (fabs(mat->data[i][i]) < 0.000000000001) {
-				for (k = i + 1; k < mat->r; k++) {
-					if (fabs(mat->data[k][i]) >= 0.000000000001) break;
-				}
-				if (k == mat->r) return 1;
+			k = i;
+			for (j = i + 1; j < mat->r; j++) {
+				if (fabs(mat->data[j][i]) > fabs(mat->data[k][i])) k = j;
+			}
+			if (fabs(mat->data[k][i]) < 0.000000000001) return 1;
 
-				row_addition(mat, b, k, i);
+			if (k != i) {
+				double *tmp = mat->data[i];
+				mat->data[i] = mat->data[k];
+				mat->data[k] = tmp;
+
+				tmp = b->data[i];
+				b->data[i] = b->data[k];
+				b->data[k] = tmp;
 			}
 
 			factor = 1.0 / mat->data[i][i];

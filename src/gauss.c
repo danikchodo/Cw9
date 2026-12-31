@@ -26,9 +26,9 @@ int eliminate(Matrix *mat, Matrix *b){
 		double factor;
 
 		for (i = 0; i < mat->r; i++) {
-			if (fabs(mat->data[i][i]) < 0) {
+			if (fabs(mat->data[i][i]) < 0.000000000001) {
 				for (k = i + 1; k < mat->r; k++) {
-					if (fabs(mat->data[k][i]) >= 0) break;
+					if (fabs(mat->data[k][i]) >= 0.000000000001) break;
 				}
 				if (k == mat->r) return 1;
 
@@ -39,7 +39,7 @@ int eliminate(Matrix *mat, Matrix *b){
 			row_multiplication(mat, b,i, factor);
 
 			for (j = 0; j < mat->r; j++) {
-				if (j == i || fabs(mat->data[j][i]) < 0) continue;
+				if (j == i || fabs(mat->data[j][i]) < 0.000000000001) continue;
 
 				factor = -mat->data[j][i];
 
